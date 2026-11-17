@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Chẩn đoán triệu chứng - Medical Health Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="mb-4">
+        <a href="/" class="text-decoration-none btn btn-sm btn-light rounded-pill border shadow-sm px-3">
+            <i class="fas fa-arrow-left me-2"></i> Quay lại trang chủ
+        </a>
+    </div>
+
+    <div class="text-center mb-5">
+        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 92px; height: 92px; border-radius: 50%; background: linear-gradient(135deg, #1a3a52, #2c5aa0); box-shadow: 0 18px 40px rgba(44, 90, 160, 0.24);">
+            <i class="fas fa-stethoscope fa-3x text-white"></i>
+        </div>
+        <h1 class="fw-bold mb-2" style="color: #1a3a52; font-size: 2.2rem;">Chẩn Đoán Triệu Chứng Bằng AI</h1>
+        <p class="text-muted fs-6 mb-0">Mô tả triệu chứng để hệ thống AI phân tích và đưa ra gợi ý chẩn đoán sơ bộ</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow-lg border-0" style="border-radius: 1rem; overflow: hidden;">
+                <div class="card-header text-white fw-bold" style="background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);">
+                    <i class="fas fa-notes-medical me-2"></i>Nhập Thông Tin Triệu Chứng
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="/diagnose/submit">
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-secondary mb-2">
+                                <i class="fas fa-user me-2"></i>Thông tin bệnh nhân (tùy chọn)
+                            </label>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small text-muted mb-1">Họ và tên</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white"><i class="fas fa-user"></i></span>
+                                        <input type="text" class="form-control" name="name" value="{{ default_name or '' }}" placeholder="Nguyễn Văn A" style="border-radius: 0.75rem;">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-muted mb-1">Email</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white"><i class="fas fa-envelope"></i></span>
+                                        <input type="email" class="form-control" name="email" value="{{ default_email or '' }}" placeholder="email@example.com" style="border-radius: 0.75rem;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-secondary mb-2">
+                                <i class="fas fa-comment-medical me-2"></i>Triệu chứng chính
+                            </label>
+                            <textarea class="form-control" name="symptoms" rows="6" placeholder="Ví dụ: Sốt cao, ho kéo dài, đau đầu, mệt mỏi, khó thở..." style="border-radius: 1rem; resize: vertical;"></textarea>
+                            <small class="text-muted d-block mt-2">Mô tả càng chi tiết kết quả càng hữu ích hơn.</small>
+                        </div>
+
+                        <div class="alert alert-info border-0 mb-4" style="border-radius: 0.9rem; background: linear-gradient(135deg, rgba(6,182,212,0.08), rgba(44,90,160,0.08)); color: #1a3a52;">
+                            <i class="fas fa-circle-info me-2"></i>
+                            <strong>Lưu ý:</strong> Đây là chẩn đoán tham khảo, không thay thế khám bác sĩ.
+                        </div>
+
+                        <button type="submit" class="btn btn-lg w-100 text-white fw-bold py-3" style="border: none; border-radius: 999px; background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%); box-shadow: 0 12px 24px rgba(44, 90, 160, 0.22);">
+                            <i class="fas fa-search me-2"></i>Phân Tích & Chẩn Đoán
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="row g-3 mt-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center" style="border-radius: 1rem;">
+                        <div class="card-body py-4">
+                            <div class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; border-radius: 50%; background: #eef2ff; color: #4f46e5;">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="fw-bold small">AI Phân Tích</div>
+                            <div class="text-muted small">Dựa trên dữ liệu huấn luyện</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center" style="border-radius: 1rem;">
+                        <div class="card-body py-4">
+                            <div class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; border-radius: 50%; background: #ecfdf5; color: #0f766e;">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="fw-bold small">Kết Quả Nhanh</div>
+                            <div class="text-muted small">Hiển thị trong vài giây</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center" style="border-radius: 1rem;">
+                        <div class="card-body py-4">
+                            <div class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; border-radius: 50%; background: #eff6ff; color: #2563eb;">
+                                <i class="fas fa-shield-heart"></i>
+                            </div>
+                            <div class="fw-bold small">Bảo Mật</div>
+                            <div class="text-muted small">Dữ liệu riêng tư được bảo vệ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

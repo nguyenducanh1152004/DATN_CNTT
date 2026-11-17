@@ -1,0 +1,306 @@
+{% extends "base.html" %}
+
+{% block title %}Kết quả chẩn đoán - Medical Health Platform{% endblock %}
+{% block body_class %}diagnosis-result-page{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 diagnosis-result-shell" style="background-color: #f8fbff;">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            {% if image_result %}
+            <div class="mb-4 d-flex align-items-center flex-wrap xray-screen-only" style="gap: 8px; font-size: 0.9rem;">
+                <a href="/" class="text-decoration-none" style="color: #2563eb;">
+                    <i class="fas fa-home me-1"></i>Trang chủ
+                </a>
+                <span class="text-muted">/</span>
+                <a href="/diagnose-image" class="text-decoration-none" style="color: #2563eb;">Chẩn đoán X-quang</a>
+                <span class="text-muted">/</span>
+                <span class="text-muted">Kết quả</span>
+            </div>
+            {% else %}
+            <!-- Back Button -->
+            <div class="mb-4">
+                <a href="/diagnose" class="text-decoration-none" style="color: #2c5aa0;">
+                    <i class="fas fa-arrow-left me-2"></i> Quay lại chẩn đoán
+                </a>
+            </div>
+
+            <!-- Page Title -->
+            <h1 class="fw-bold mb-5" style="color: #1a3a52; font-size: 2.5rem;">
+                <i class="fas fa-file-medical me-3"></i>Kết Quả Chẩn Đoán
+            </h1>
+            {% endif %}
+
+            {% if image_result %}
+            {% set result_text = image_result.result|default('Không xác định') %}
+            {% set result_lower = result_text|lower %}
+            {% set is_critical = 'viêm phổi' in result_lower or 'pneumonia' in result_lower %}
+            {% set confidence_text = image_result.confidence_percent or (image_result.probability ~ '%') %}
+            {% if image_result.probability is number %}
+                {% if image_result.probability <= 1 %}
+                    {% set confidence_value = (image_result.probability * 100)|round(1) %}
+                {% else %}
+                    {% set confidence_value = image_result.probability|round(1) %}
+                {% endif %}
+            {% else %}
+                {% set confidence_value = 60 %}
+            {% endif %}
+            {% if confidence_value < 0 %}
+                {% set confidence_value = 0 %}
+            {% elif confidence_value > 100 %}
+                {% set confidence_value = 100 %}
+            {% endif %}
+            <div class="xray-print-header xray-print-only">
+                <h1>KET QUA CHAN DOAN X-QUANG</h1>
+                <div class="xray-print-meta">
+                    <span><strong>Benh nhan:</strong> {{ patient_name or (current_user.name if current_user and current_user.is_authenticated else None) or (current_user.username if current_user and current_user.is_authenticated else None) or 'Khach' }}</span>
+                    <span><strong>Ket qua:</strong> {{ result_text|upper }}</span>
+                    <span><strong>Do tin cay:</strong> {{ confidence_value }}%</span>
+                </div>
+            </div>
+            <div class="text-center mb-3">
+                <span class="d-inline-flex align-items-center justify-content-center"
+                      style="width: 84px; height: 84px; border-radius: 50%; background: #ff4d4f; color: #fff; box-shadow: 0 14px 30px rgba(255, 77, 79, 0.28);">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 2rem;"></i>
+                </span>
+            </div>
+            <div class="text-center mb-4 xray-report-hero">
+                <h2 class="fw-bold mb-1" style="color: #2b2f38;">Kết Quả Chẩn Đoán X-Quang</h2>
+                <p class="text-muted mb-0">Phân tích bởi AI Deep Learning - Hệ thống Y tế thông minh</p>
+            </div>
+
+            <div class="row g-4 mb-4 xray-report-grid {{ 'xray-critical' if is_critical else 'xray-normal' }}">
+                <div class="col-lg-7">
+                    <div class="card shadow-sm h-100 xray-main-card" style="border: none; border-radius: 14px; overflow: hidden;">
+                        <div class="card-header py-3 text-white fw-bold xray-section-header xray-main-header"
+                             style="background: linear-gradient(135deg, #ff4d4f, #ff6b6b); border: none;">
+                            <i class="fas fa-lungs me-2"></i>Kết Quả Phân Tích
+                        </div>
+                        <div class="card-body" style="background: #f7f8fc;">
+                            <div class="text-center p-4 mb-3" style="border-radius: 10px; background: #ffe9eb;">
+                                <span class="badge px-3 py-2 mb-2 {{ 'bg-danger' if is_critical else 'bg-success' }}">
+                                    {{ image_result.severity|default('NORMAL')|upper }}
+                                </span>
+                                <h3 class="fw-bold mb-0" style="color: #ff4d6d; letter-spacing: 1px;">{{ result_text|upper }}</h3>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="fw-semibold" style="color: #303546;">Độ tin cậy</span>
+                                    <span class="fw-bold" style="color: #ff4d4f; font-size: 1.5rem;">{{ confidence_text }}</span>
+                                </div>
+                                <div class="progress" style="height: 10px; border-radius: 99px;">
+                                    <div class="progress-bar" role="progressbar"
+                                         style="background: linear-gradient(90deg, #ff4d4f, #ff8a5b); width: {{ confidence_value }}%;"></div>
+                                </div>
+                                <small class="text-danger mt-2 d-block">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    {{ 'Độ tin cậy rất cao' if confidence_value >= 80 else 'Cần kết hợp thêm đánh giá lâm sàng' }}
+                                </small>
+                            </div>
+
+                            <div class="mt-4">
+                                <h5 class="fw-bold mb-3" style="color: #374151;">
+                                    <i class="fas fa-lightbulb me-2" style="color: #f59e0b;"></i>Khuyến Nghị
+                                </h5>
+                                <div class="p-3" style="background: #ffe7e7; border-radius: 10px; color: #8f2a2a; font-size: 0.95rem;">
+                                    {% if image_result.advice %}
+                                        {{ image_result.advice }}
+                                    {% else %}
+                                        Vui lòng đến cơ sở y tế gần nhất để được bác sĩ kiểm tra chuyên sâu.
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="card shadow-sm mb-3 xray-image-card" style="border: none; border-radius: 14px; overflow: hidden;">
+                        <div class="card-header py-3 text-white fw-bold xray-section-header xray-image-header"
+                             style="background: linear-gradient(135deg, #4f46e5, #7c3aed); border: none;">
+                            <i class="fas fa-x-ray me-2"></i>Hình Ảnh X-Quang
+                        </div>
+                        <div class="card-body text-center p-3">
+                            {% if uploaded_image %}
+                            <img src="{{ url_for('static', filename=uploaded_image) }}" alt="X-ray" class="img-fluid rounded xray-result-image"
+                                 style="max-height: 270px; object-fit: contain;">
+                            {% else %}
+                            <div class="py-5 text-muted">Không có ảnh X-quang để hiển thị.</div>
+                            {% endif %}
+                            <small class="text-muted d-block mt-2 xray-screen-only">
+                                <i class="fas fa-search-plus me-1"></i>Click để xem phóng to
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm mb-3 xray-patient-card" style="border: none; border-radius: 14px; overflow: hidden;">
+                        <div class="card-header py-3 text-white fw-bold xray-section-header xray-patient-header"
+                             style="background: linear-gradient(135deg, #06b6d4, #0ea5e9); border: none;">
+                            <i class="fas fa-user-injured me-2"></i>Thông Tin Bệnh Nhân
+                        </div>
+                        <div class="card-body d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Họ tên:</span>
+                            <span class="fw-semibold" style="color: #1f2937;">
+                                {{ patient_name or (current_user.name if current_user and current_user.is_authenticated else None) or (current_user.username if current_user and current_user.is_authenticated else None) or 'Khách' }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="card border-warning xray-disclaimer-card" style="border-radius: 14px; background: #fff9e8;">
+                        <div class="card-body py-3">
+                            <h6 class="fw-bold mb-2" style="color: #d97706;">
+                                <i class="fas fa-exclamation-triangle me-2"></i>Lưu ý quan trọng
+                            </h6>
+                            <small style="color: #7c5a00;">
+                                Kết quả AI chỉ mang tính tham khảo. Vui lòng đến gặp bác sĩ chuyên khoa để được chẩn đoán và điều trị chính xác.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="xray-print-footer xray-print-only">
+                Bao cao duoc tao tu he thong Medical Smart Care Platform. Ket qua AI chi mang tinh tham khao, can duoc xac nhan boi bac si chuyen khoa.
+            </div>
+            {% endif %}
+
+            {% if diagnosis and diagnosis.predictions and diagnosis.predictions|length > 0 %}
+            <!-- Primary Result Card -->
+            <div class="card shadow-lg mb-5" style="border: none; border-radius: 1rem;">
+                <div class="card-body p-4">
+                    {% if diagnosis.predictions and diagnosis.predictions|length > 0 %}
+                        {% set primary = diagnosis.predictions[0] %}
+                        
+                        <!-- Main Result Header -->
+                        <div class="d-flex justify-content-between align-items-start mb-4">
+                            <div>
+                                <h3 class="fw-bold mb-2" style="color: #1a3a52;">{{ primary.disease }}</h3>
+                                <p class="text-muted mb-0">Khả năng chẩn đoán cao nhất</p>
+                            </div>
+                            <span class="badge px-3 py-2" style="background: linear-gradient(135deg, #f59e0b, #ff6b6b); font-size: 0.95rem; border-radius: 0.5rem;">
+                                <i class="fas fa-exclamation-circle me-1"></i>Cảnh báo
+                            </span>
+                        </div>
+
+                        <hr style="border-top: 2px solid #f0f0f0;">
+
+                        <!-- Confidence Bar -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="fw-bold" style="color: #1a3a52;">Độ tin cậy</label>
+                                <span class="fw-bold" style="color: #2c5aa0; font-size: 1.2rem;">{{ (primary.confidence * 100)|round(1) }}%</span>
+                            </div>
+                            <div class="progress" style="height: 10px; border-radius: 5px; background-color: #e0e0e0;">
+                                <div class="progress-bar" style="background: linear-gradient(90deg, #2c5aa0, #06b6d4); width: 100%; transform-origin: left center; transform: scaleX({{ (primary.confidence * 100)|round(1) / 100 }}); border-radius: 5px;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Symptoms Summary -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-2" style="color: #1a3a52;">
+                                <i class="fas fa-list me-2" style="color: #2c5aa0;"></i>Triệu chứng bạn cung cấp
+                            </h6>
+                            <p class="text-muted ps-4">{{ diagnosis.symptoms }}</p>
+                        </div>
+
+                        <!-- Advice Section -->
+                        <div class="alert alert-light" style="border-left: 4px solid #2c5aa0; border-radius: 0.5rem;">
+                            <h6 class="fw-bold mb-2" style="color: #1a3a52;">
+                                <i class="fas fa-lightbulb me-2" style="color: #f59e0b;"></i>Lời khuyên
+                            </h6>
+                            <div style="color: #555;">
+                                {% if primary.recommendations %}
+                                    {{ primary.recommendations }}
+                                {% else %}
+                                    <p>Vui lòng liên hệ bác sĩ chuyên khoa để được tư vấn chi tiết.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning">
+                            <i class="fas fa-info-circle me-2"></i>Không có dữ liệu chẩn đoán
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Alternative Diagnoses Section -->
+            {% if diagnosis and diagnosis.predictions and diagnosis.predictions|length > 1 %}
+            <div class="mb-5">
+                <h5 class="fw-bold mb-4" style="color: #1a3a52;">
+                    <i class="fas fa-list-ul me-2" style="color: #2c5aa0;"></i>Các khả năng chẩn đoán khác
+                </h5>
+
+                <div class="row">
+                    {% for prediction in diagnosis.predictions[1:] %}
+                    <div class="col-md-6 mb-3">
+                        <div class="card" style="border: 1px solid #e0e0e0; border-radius: 0.75rem; height: 100%;">
+                            <div class="card-body p-3">
+                                <h6 class="fw-bold mb-2" style="color: #1a3a52;">{{ prediction.disease }}</h6>
+                                
+                                <!-- Mini Progress Bar -->
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <small class="text-muted">Độ tin cậy</small>
+                                    <small class="fw-bold" style="color: #2c5aa0;">{{ (prediction.confidence * 100)|round(1) }}%</small>
+                                </div>
+                                <div class="progress" style="height: 6px; border-radius: 3px; background-color: #e0e0e0;">
+                                    <div class="progress-bar" style="background: linear-gradient(90deg, #2c5aa0, #06b6d4); width: 100%; transform-origin: left center; transform: scaleX({{ (prediction.confidence * 100)|round(1) / 100 }}); border-radius: 3px;"></div>
+                                </div>
+
+                                {% if prediction.description %}
+                                <small class="text-muted d-block mt-2">{{ prediction.description }}</small>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Important Notice Banner -->
+            {% if not image_result %}
+            <div class="alert alert-danger mb-5" style="border-radius: 0.75rem; border-left: 4px solid #ff6b6b;">
+                <h6 class="alert-heading fw-bold mb-2">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Thông báo quan trọng
+                </h6>
+                <p class="mb-0">
+                    Kết quả chẩn đoán này chỉ là <strong>tham khảo dựa trên AI</strong>. 
+                    <strong style="color: #ff6b6b;">Không thay thế cho ý kiến của bác sĩ chuyên khoa.</strong>
+                    Vui lòng liên hệ ngay với cơ sở y tế để được khám và chẩn đoán chính xác.
+                </p>
+            </div>
+            {% endif %}
+
+            <!-- Action Buttons -->
+            {% if image_result %}
+            <div class="row g-3 xray-screen-only">
+                <div class="col-md-6">
+                    <a href="/diagnose-image" class="btn btn-lg w-100 text-white"
+                       style="background: linear-gradient(135deg, #1d4ed8, #2563eb); border: none; border-radius: 0.75rem; padding: 12px; font-weight: 600;">
+                        <i class="fas fa-upload me-2"></i>Tải ảnh khác
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <button type="button" onclick="window.print()" class="btn btn-lg w-100"
+                            style="background: #e5e7eb; color: #1f2937; border: none; border-radius: 0.75rem; padding: 12px; font-weight: 600;">
+                        <i class="fas fa-print me-2"></i>In kết quả chẩn đoán
+                    </button>
+                </div>
+            </div>
+            {% else %}
+            <div class="row">
+                <div class="col-md-6 mb-2">
+                    <a href="/diagnose" class="btn btn-lg w-100 text-white"
+                       style="background: linear-gradient(135deg, #1a3a52, #2c5aa0); border: none; border-radius: 0.75rem; padding: 12px;">
+                        <i class="fas fa-redo me-2"></i>Chẩn đoán lại
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

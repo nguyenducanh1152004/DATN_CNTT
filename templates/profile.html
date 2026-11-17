@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}Hồ sơ cá nhân - Medical Health Platform{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="min-height: 100vh; background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);">
+    <div class="row">
+        <div class="col-lg-10 col-xl-9 mx-auto">
+            <div class="mb-4">
+                <a href="/" class="text-decoration-none" style="color: #2c5aa0;">
+                    <i class="fas fa-arrow-left me-2"></i> Quay lại
+                </a>
+            </div>
+
+            <div class="card shadow-lg mb-4" style="border: none; border-radius: 1rem; overflow: hidden;">
+                <div style="background: linear-gradient(135deg, #1a3a52, #2c5aa0); padding: 40px 0;">
+                    <div class="text-center">
+                        <div style="width: 120px; height: 120px; margin: 0 auto 20px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid white;">
+                            <i class="fas fa-user fa-4x text-white"></i>
+                        </div>
+                        <h2 class="text-white fw-bold mb-1">{{ profile.name or current_user.name or current_user.username }}</h2>
+                        <p class="text-white-50 mb-3">@{{ profile.username or current_user.username }}</p>
+                        <span class="badge px-3 py-2" style="background-color: rgba(255,255,255,0.3); color: white; border-radius: 20px; font-size: 0.9rem;">
+                            {% if profile.role == 'patient' or current_user.role == 'patient' %}
+                                <i class="fas fa-user-injured me-1"></i>Bệnh nhân
+                            {% elif profile.role == 'admin' or current_user.role == 'admin' %}
+                                <i class="fas fa-user-shield me-1"></i>Quản trị viên
+                            {% else %}
+                                {{ profile.role or current_user.role }}
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-4" style="color: #1a3a52;">
+                        <i class="fas fa-info-circle me-2" style="color: #2c5aa0;"></i>Thông tin cá nhân
+                    </h5>
+
+                    <form method="POST">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label fw-bold mb-2" style="color: #1a3a52;">
+                                    <i class="fas fa-user me-2" style="color: #2c5aa0;"></i>Họ tên
+                                </label>
+                                <input type="text" class="form-control" id="name" name="name" value="{{ profile.name or '' }}" style="border-radius: 0.75rem; border: 1px solid #e0e0e0; padding: 10px 12px;">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-bold mb-2" style="color: #1a3a52;">
+                                    <i class="fas fa-envelope me-2" style="color: #2c5aa0;"></i>Email
+                                </label>
+                                <input type="email" class="form-control" id="email" name="email" value="{{ profile.email or '' }}" style="border-radius: 0.75rem; border: 1px solid #e0e0e0; padding: 10px 12px;">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label fw-bold mb-2" style="color: #1a3a52;">
+                                    <i class="fas fa-phone me-2" style="color: #2c5aa0;"></i>Số điện thoại
+                                </label>
+                                <input type="tel" class="form-control" id="phone" name="phone" value="{{ profile.phone or '' }}" style="border-radius: 0.75rem; border: 1px solid #e0e0e0; padding: 10px 12px;">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="date_of_birth" class="form-label fw-bold mb-2" style="color: #1a3a52;">
+                                    <i class="fas fa-cake-candles me-2" style="color: #2c5aa0;"></i>Ngày sinh
+                                </label>
+                                <input type="date" class="form-control" id="date_of_birth" name="date_of_birth" value="{{ profile.date_of_birth or '' }}" style="border-radius: 0.75rem; border: 1px solid #e0e0e0; padding: 10px 12px;">
+                            </div>
+                            <div class="col-12">
+                                <label for="address" class="form-label fw-bold mb-2" style="color: #1a3a52;">
+                                    <i class="fas fa-location-dot me-2" style="color: #2c5aa0;"></i>Địa chỉ
+                                </label>
+                                <input type="text" class="form-control" id="address" name="address" value="{{ profile.address or '' }}" placeholder="Nhập địa chỉ liên hệ" style="border-radius: 0.75rem; border: 1px solid #e0e0e0; padding: 10px 12px;">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="gender" class="form-label fw-bold mb-2" style="color: #1a3a52;">
+                                    <i class="fas fa-venus-mars me-2" style="color: #2c5aa0;"></i>Giới tính
+                                </label>
+                                <select class="form-select" id="gender" name="gender" style="border-radius: 0.75rem; border: 1px solid #e0e0e0; padding: 10px 12px;">
+                                    <option value="" {% if not profile.gender %}selected{% endif %}>Chọn giới tính</option>
+                                    <option value="Nam" {% if profile.gender == 'Nam' %}selected{% endif %}>Nam</option>
+                                    <option value="Nữ" {% if profile.gender == 'Nữ' %}selected{% endif %}>Nữ</option>
+                                    <option value="Khác" {% if profile.gender == 'Khác' %}selected{% endif %}>Khác</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex mt-4">
+                            <button type="submit" class="btn btn-lg" style="background: linear-gradient(135deg, #1a3a52, #2c5aa0); color: white; border: none; border-radius: 0.75rem; flex-grow: 1;">
+                                <i class="fas fa-save me-2"></i>Lưu thay đổi
+                            </button>
+                            <a href="/" class="btn btn-lg" style="background-color: #e0e0e0; color: #1a3a52; border: none; border-radius: 0.75rem;">
+                                <i class="fas fa-times me-2"></i>Hủy
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow-lg mb-4" style="border: none; border-radius: 1rem; overflow: hidden;">
+                <div class="card-header" style="background: linear-gradient(135deg, #1a3a52, #2c5aa0); border: none; color: white;">
+                    <h5 class="text-white mb-0 fw-bold">
+                        <i class="fas fa-shield-alt me-2"></i>Bảo Mật & Quyền Riêng Tư
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #f59e0b, #ff6b6b); border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                                    <i class="fas fa-lock fa-lg text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1" style="color: #1a3a52;">Đổi mật khẩu</h6>
+                                    <small class="text-muted">Cập nhật mật khẩu của bạn</small>
+                                </div>
+                            </div>
+                            <a href="/change-password" class="btn btn-sm mt-3" style="background-color: #fff3cd; color: #f59e0b; border: none; border-radius: 0.5rem; width: 100%;">
+                                <i class="fas fa-arrow-right me-1"></i>Đổi mật khẩu
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #2c5aa0, #06b6d4); border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                                    <i class="fas fa-user-lock fa-lg text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1" style="color: #1a3a52;">Xóa tài khoản</h6>
+                                    <small class="text-muted">Xóa vĩnh viễn tài khoản của bạn</small>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-sm mt-3" style="background-color: #ffebee; color: #ff6b6b; border: none; border-radius: 0.5rem; width: 100%;" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">
+                                <i class="fas fa-trash me-1"></i>Xóa tài khoản
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="border: none; border-radius: 1rem; background-color: #f0f7ff;">
+                <div class="card-body p-4">
+                    <h6 class="fw-bold mb-3" style="color: #1a3a52;">
+                        <i class="fas fa-info-circle me-2" style="color: #2c5aa0;"></i>Trạng thái tài khoản
+                    </h6>
+                    <div class="row">
+                        <div class="col-md-4 mb-2">
+                            <small class="text-muted">Tên đăng nhập</small>
+                            <p class="fw-bold" style="color: #1a3a52;">{{ profile.username or current_user.username }}</p>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <small class="text-muted">Vai trò</small>
+                            <p class="fw-bold" style="color: #1a3a52;">{{ profile.role or current_user.role }}</p>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <small class="text-muted">Trạng thái</small>
+                            <p class="fw-bold"><span class="badge px-3 py-2" style="background-color: #d4edda; color: #155724; border-radius: 20px;">✓ Hoạt động</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-labelledby="deleteAccountLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content" style="border-radius: 1rem; border: none;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #1a3a52, #2c5aa0); border: none; color: white;">
+                <h5 class="modal-title" id="deleteAccountLabel" style="color: white;">Xóa tài khoản?</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-danger"><strong>⚠️ Cảnh báo:</strong> Hành động này không thể hoàn tác. Tất cả dữ liệu của bạn sẽ bị xóa vĩnh viễn.</p>
+                <p class="text-muted">Vui lòng nhập mật khẩu của bạn để xác nhận:</p>
+                <input type="password" class="form-control" placeholder="Nhập mật khẩu" style="border-radius: 0.75rem; border: 1px solid #e0e0e0;">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn" style="background-color: #ff6b6b; color: white; border: none;">Xóa tài khoản</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

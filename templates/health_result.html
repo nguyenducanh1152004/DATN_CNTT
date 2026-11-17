@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Kết quả đánh giá sức khỏe - Medical Health Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4 health-result-wrap">
+    <div class="col-xl-8 col-lg-10 mx-auto">
+        <div class="health-breadcrumb mb-3">
+            <a href="/patient/dashboard">Trang chủ</a>
+            <span>/</span>
+            <a href="/health">Theo dõi sức khỏe</a>
+            <span>/</span>
+            <span>Kết quả đánh giá</span>
+        </div>
+
+        <div class="card health-result-card">
+            <div class="card-body p-4 p-lg-5">
+                <div class="text-center mb-4">
+                    <div class="result-icon-circle mx-auto mb-3 {{ result.overall_status }}">
+                        <i class="fas {{ 'fa-triangle-exclamation' if result.overall_status == 'danger' else ('fa-circle-exclamation' if result.overall_status == 'warning' else 'fa-circle-check') }}"></i>
+                    </div>
+                    <h2 class="fw-bold mb-1">Đánh Giá Sức Khỏe Sơ Bộ</h2>
+                    <p class="text-muted mb-0">Dựa trên chỉ số bạn vừa nhập - {{ result.timestamp }}</p>
+                </div>
+
+                <div class="overall-banner {{ result.overall_status }} mb-4">
+                    <div class="fw-bold mb-1"><i class="fas fa-heart-pulse me-2"></i>{{ result.overall_label }}</div>
+                    <div class="small">{{ result.overall_message }}</div>
+                </div>
+
+                {% if result.email_alert and result.email_alert.message %}
+                <div class="alert {{ 'alert-warning' if result.email_alert.sent else 'alert-info' }} mb-4" style="border-radius: 0.8rem;">
+                    <div class="fw-semibold mb-1">
+                        <i class="fas {{ 'fa-envelope-circle-check' if result.email_alert.sent else 'fa-envelope-open-text' }} me-2"></i>
+                        Nhắc nhở cảnh báo sức khỏe
+                    </div>
+                    <div class="small mb-0">{{ result.email_alert.message }}</div>
+                </div>
+                {% endif %}
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="metric-card good">
+                            <div class="metric-title"><i class="fas fa-heartbeat"></i> Nhịp tim</div>
+                            <div class="metric-value">{{ entered_values.heart_rate if entered_values.heart_rate is not none else '-' }} bpm</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-card danger">
+                            <div class="metric-title"><i class="fas fa-gauge-high"></i> Huyết áp</div>
+                            <div class="metric-value">
+                                {% if entered_values.bp_systolic and entered_values.bp_diastolic %}
+                                    {{ entered_values.bp_systolic }}/{{ entered_values.bp_diastolic }} mmHg
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-card good">
+                            <div class="metric-title"><i class="fas fa-thermometer-half"></i> Nhiệt độ</div>
+                            <div class="metric-value">{{ entered_values.temperature if entered_values.temperature is not none else '-' }}°C</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-card good">
+                            <div class="metric-title"><i class="fas fa-lungs"></i> SpO2</div>
+                            <div class="metric-value">{{ entered_values.spo2 if entered_values.spo2 is not none else '-' }}%</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-card warning">
+                            <div class="metric-title"><i class="fas fa-wind"></i> Nhịp thở</div>
+                            <div class="metric-value">{{ entered_values.respiratory_rate if entered_values.respiratory_rate is not none else '-' }} lần/phút</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-card good">
+                            <div class="metric-title"><i class="fas fa-weight-scale"></i> BMI</div>
+                            <div class="metric-value">{{ entered_values.bmi if entered_values.bmi is not none else '-' }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommend-box mb-4">
+                    <h6 class="fw-bold mb-3"><i class="fas fa-lightbulb me-2 text-warning"></i>Khuyến nghị sức khỏe</h6>
+                    {% for item in result.recommendations %}
+                        <div class="recommend-item">
+                            <i class="fas {{ item.icon }} {{ item.css_class }} me-2"></i>
+                            <div>
+                                <div class="fw-semibold">{{ item.title }}</div>
+                                <div class="small text-muted">{{ item.message }}</div>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="small text-muted">Tiếp tục duy trì lối sống lành mạnh.</div>
+                    {% endfor %}
+                </div>
+
+                <div class="action-row">
+                    <a href="/health" class="btn btn-primary"><i class="fas fa-rotate me-2"></i>Nhập lại</a>
+                    <a href="/diagnose" class="btn btn-success"><i class="fas fa-stethoscope me-2"></i>Chẩn đoán triệu chứng</a>
+                    <a href="/health/history" class="btn btn-info text-white"><i class="fas fa-chart-line me-2"></i>Xem biểu đồ</a>
+                    <a href="/patient/dashboard" class="btn btn-light border"><i class="fas fa-house me-2"></i>Về trang chủ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

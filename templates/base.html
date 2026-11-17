@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Medical Health Platform{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="site-shell {% block body_class %}{% endblock %}">
+    <nav class="navbar navbar-expand-lg navbar-dark site-navbar">
+        <div class="container">
+            <a class="navbar-brand brand-logo" href="/">
+                <span class="brand-mark" aria-hidden="true">
+                    <i class="fas fa-heart-pulse"></i>
+                </span>
+                <span class="brand-text-wrap">
+                    <span class="brand-text-main">MEDICAL</span>
+                    <span class="brand-text-sub">Smart Care Platform</span>
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                {% if request.endpoint == 'patient_dashboard' and current_user.is_authenticated and current_user.role == 'patient' %}
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item dropdown">
+                        <a class="btn btn-sm border-0 rounded-pill d-inline-flex align-items-center gap-2 px-2 py-1" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background: #f8fafc; color: #0f172a;">
+                            <span class="d-inline-flex align-items-center justify-content-center rounded-circle text-white" style="width: 30px; height: 30px; background: linear-gradient(135deg, #2563eb, #3b82f6); font-weight: 700; font-size: 0.78rem;">
+                                {{ (current_user.name or current_user.username or 'U')[:1]|upper }}
+                            </span>
+                            <span class="small fw-semibold" style="max-width: 130px; overflow: hidden; text-overflow: ellipsis;">{{ current_user.name or current_user.username }}</span>
+                            <i class="fas fa-chevron-down small text-muted"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                            <li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i>Hồ sơ</a></li>
+                            <li><a class="dropdown-item" href="/health/history"><i class="fas fa-clock-rotate-left me-2"></i>Lịch sử</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/logout"><i class="fas fa-right-from-bracket me-2"></i>Đăng xuất</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                {% else %}
+                <ul class="navbar-nav ms-auto">
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.role == 'patient' %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="/patient/dashboard"><i class="fas fa-house"></i> Trang chủ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/profile"><i class="fas fa-id-card"></i> Hồ sơ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/health"><i class="fas fa-heart-pulse"></i> Health Tracker</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/health/history"><i class="fas fa-clock-rotate-left"></i> Lịch Sử</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/diagnose"><i class="fas fa-brain"></i> AI Chẩn Đoán</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/diagnose-image"><i class="fas fa-x-ray"></i> X-Quang</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/profile"><i class="fas fa-user"></i> {{ current_user.name or current_user.username }}</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/logout"><i class="fas fa-sign-out-alt"></i> Đăng Xuất</a>
+                        </li>
+                        {% elif current_user.role in ['admin', 'receptionist'] %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="/admin/users?tab=overview"><i class="fas fa-gauge-high"></i> Tổng quan</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/admin/users?tab=patients"><i class="fas fa-user-injured"></i> Bệnh nhân</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/admin/users?tab=metrics"><i class="fas fa-heart-pulse"></i> Chỉ số</a>
+                        </li>
+                        {% if current_user.role == 'admin' %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="/admin/users?tab=users"><i class="fas fa-users-cog"></i> Tài khoản</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/admin/users?tab=audit"><i class="fas fa-clipboard-list"></i> Audit</a>
+                        </li>
+                        {% endif %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="/profile"><i class="fas fa-user"></i> {{ current_user.username }}</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/logout"><i class="fas fa-sign-out-alt"></i> Đăng Xuất</a>
+                        </li>
+                        {% endif %}
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/diagnose"><i class="fas fa-stethoscope me-1"></i> Chẩn đoán Triệu chứng</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/diagnose-image"><i class="fas fa-x-ray me-1"></i> Chẩn đoán X-Quang</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/health"><i class="fas fa-heart-pulse me-1"></i> Theo Dõi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-login-btn ms-3 btn btn-sm px-3 d-inline-flex align-items-center gap-2" href="/login">
+                            <i class="fas fa-right-to-bracket"></i>
+                            <span>Đăng Nhập</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% if request.endpoint not in ['login', 'register'] and not (current_user.is_authenticated and current_user.role in ['admin', 'receptionist']) %}
+    <div id="aiChatWidget" class="ai-chat-widget" data-endpoint="/api/ai/chat" data-history-endpoint="/api/ai/chat/history">
+        <button id="aiChatToggle" type="button" class="ai-chat-toggle" aria-label="Mở trợ lý AI">
+            <i class="fas fa-comment-medical"></i>
+            <span>AI Chat</span>
+        </button>
+
+        <section id="aiChatPanel" class="ai-chat-panel" aria-hidden="true">
+            <header class="ai-chat-header">
+                <div>
+                    <div class="ai-chat-title">Trợ lý sức khỏe AI</div>
+                    <div class="ai-chat-sub">Hỏi nhanh về chỉ số và triệu chứng</div>
+                </div>
+                <span id="aiChatLiveBadge" class="ai-chat-live-badge">LIVE</span>
+                <button id="aiChatClose" type="button" class="ai-chat-close" aria-label="Đóng chat">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </header>
+
+            <div id="aiChatMessages" class="ai-chat-messages">
+                <div class="ai-msg ai-msg-bot">Xin chào! Tôi có thể giúp bạn đọc chỉ số sức khỏe, giải thích nguy cơ và đưa nhắc nhở theo dõi phù hợp.</div>
+            </div>
+
+            <div class="ai-chat-quick-row">
+                <button type="button" class="ai-chat-quick-btn" data-prompt="Chỉ số của tôi hôm nay có gì đáng lo không?">Đánh giá nhanh</button>
+                <button type="button" class="ai-chat-quick-btn" data-prompt="Hãy giải thích SpO2 thấp có nguy hiểm không?">SpO2 thấp</button>
+                <button type="button" class="ai-chat-quick-btn" data-prompt="Tôi nên theo dõi những chỉ số nào mỗi ngày?">Theo dõi hằng ngày</button>
+            </div>
+
+            <form id="aiChatForm" class="ai-chat-form">
+                <input id="aiChatInput" class="ai-chat-input" type="text" maxlength="1600" placeholder="Nhập câu hỏi của bạn..." autocomplete="off">
+                <button id="aiChatSend" type="submit" class="ai-chat-send" aria-label="Gửi">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </section>
+    </div>
+    {% endif %}
+
+    <footer class="site-footer text-center py-3 mt-5">
+        <p class="mb-0"><i class="fas fa-heart-pulse me-1"></i> &copy; 2026 Medical Health Platform. Tất cả quyền được bảo lưu.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

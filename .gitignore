@@ -1,0 +1,69 @@
+# Environment variables (sensitive data)
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+frontend/dist/
+frontend/node_modules/
+frontend/.vite/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Database backups
+*.sql
+*.backup
+
+# Temporary files
+*.tmp
+*.log
+
+# Virtual environments
+.venv/
+.venv311/
+.venv*/
+
+# Local secrets / backups
+EMAIL_SETUP_GUIDE.local.md
+*.local.md
+
+# Local database & user-uploaded medical images
+*.db
+*.sqlite3
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Duplicate model file (app ưu tiên .keras)
+model Xquang/pneumonia_model.h5
+
+# Claude Code local config
+.claude/

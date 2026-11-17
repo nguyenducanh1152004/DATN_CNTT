@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Đăng ký - Medical Health Platform{% endblock %}
+
+{% block content %}
+<div class="auth-shell d-flex align-items-center">
+    <div class="container auth-wrap">
+        <div class="row g-3 align-items-stretch">
+            <div class="col-lg-5">
+                <div class="auth-side">
+                    <div class="logo-dot"><i class="fas fa-user-shield"></i></div>
+                    <h3 class="fw-bold mb-2">Tạo tài khoản sức khỏe cá nhân</h3>
+                    <p class="mb-4 text-white-50">Đăng ký nhanh để sử dụng theo dõi chỉ số, lịch sử sức khỏe, chẩn đoán triệu chứng và X-quang AI.</p>
+                    <div class="small text-white-50 d-grid gap-2">
+                        <div><i class="fas fa-circle-check me-2"></i>Hồ sơ chăm sóc đồng bộ</div>
+                        <div><i class="fas fa-circle-check me-2"></i>Lịch sử chỉ số trực quan</div>
+                        <div><i class="fas fa-circle-check me-2"></i>Gợi ý sức khỏe theo dữ liệu thật</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="card auth-panel border-0">
+                    <div class="card-body">
+                        <h4 class="auth-title">Đăng ký tài khoản</h4>
+                        <p class="auth-subtitle mb-4">Điền thông tin bên dưới để bắt đầu sử dụng nền tảng.</p>
+
+                        <form method="POST">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label"><i class="fas fa-user me-1"></i>Họ tên *</label>
+                                    <input type="text" class="form-control form-control-lg" id="name" name="name" placeholder="Nguyễn Văn A" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label"><i class="fas fa-phone me-1"></i>Số điện thoại *</label>
+                                    <input type="tel" class="form-control form-control-lg" id="phone" name="phone" placeholder="0902XXXXXX" required>
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="email" class="form-label"><i class="fas fa-envelope me-1"></i>Email *</label>
+                                    <input type="email" class="form-control form-control-lg" id="email" name="email" placeholder="email@example.com" required>
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="username" class="form-label"><i class="fas fa-id-badge me-1"></i>Tên đăng nhập *</label>
+                                    <input type="text" class="form-control form-control-lg" id="username" name="username" placeholder="username" required>
+                                    <small class="text-muted">Không chứa khoảng trắng và ký tự đặc biệt.</small>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="password" class="form-label"><i class="fas fa-lock me-1"></i>Mật khẩu *</label>
+                                    <div class="password-input-wrapper position-relative">
+                                        <input type="password" class="form-control form-control-lg password-input" id="password" name="password" placeholder="••••••••" required>
+                                        <button type="button" class="btn-password-toggle" onclick="togglePassword('password')"><i class="fas fa-eye"></i></button>
+                                    </div>
+                                    <small class="text-muted">Ít nhất 6 ký tự.</small>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="confirm_password" class="form-label"><i class="fas fa-shield-halved me-1"></i>Xác nhận mật khẩu *</label>
+                                    <div class="password-input-wrapper position-relative">
+                                        <input type="password" class="form-control form-control-lg password-input" id="confirm_password" name="confirm_password" placeholder="••••••••" required>
+                                        <button type="button" class="btn-password-toggle" onclick="togglePassword('confirm_password')"><i class="fas fa-eye"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn auth-submit w-100 mt-4 mb-3">
+                                <i class="fas fa-user-plus me-2"></i>Đăng Ký
+                            </button>
+                        </form>
+
+                        <p class="text-center small text-muted mb-0 mt-2">
+                            Đã có tài khoản?
+                            <a href="/login" class="fw-bold text-decoration-none ms-1">Đăng nhập ngay</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

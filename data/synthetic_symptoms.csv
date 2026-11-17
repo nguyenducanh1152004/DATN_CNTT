@@ -1,0 +1,320 @@
+symptoms,label
+"sốt, ho, đau đầu, mệt mỏi",cúm
+"sổ mũi, hắt hơi, ngạt mũi",cảm lạnh
+"đau họng, khó nuốt, sốt nhẹ",viêm họng
+"đau bụng, buồn nôn, nôn, ợ hơi",viêm dạ dày
+"đau ngực, khó thở, hồi hộp",bệnh tim mạch
+"tiêu chảy, đi ngoài nhiều, đau bụng",tiêu chảy
+"sốt cao, ho nặng, khó thở",viêm phổi
+"ngứa, phát ban, sưng, hắt hơi",dị ứng
+"ho khan, đau họng, mệt mỏi",cúm
+"sổ mũi, ho nhẹ, đau đầu",cảm lạnh
+"đau họng, ho, sốt",viêm họng
+"đau bụng, tiêu chảy, nôn",viêm dạ dày
+"khó thở, đau ngực, mệt mỏi",bệnh tim mạch
+"đi ngoài nhiều lần, đau bụng",tiêu chảy
+"sốt, ho nặng, đau ngực",viêm phổi
+"phát ban, ngứa, sưng mặt",dị ứng
+"sốt, đau đầu, mệt mỏi",cúm
+"ngạt mũi, hắt hơi, ho nhẹ",cảm lạnh
+"khó nuốt, đau họng, sưng họng",viêm họng
+"ợ hơi, đau bụng, buồn nôn",viêm dạ dày
+"đau đầu dữ dội, buồn nôn, nhạy sáng",đau nửa đầu (migraine)
+"đau khớp, sưng khớp, cứng khớp buổi sáng",viêm khớp
+"mệt mỏi, khát nước, đi tiểu nhiều",tiểu đường
+"đau lưng, đau khi cúi người, tê chân",thoát vị đĩa đệm
+"chóng mặt, ù tai, mất thăng bằng",rối loạn tiền đình
+"ho ra đờm, khó thở, thở khò khè",hen suyễn
+"đau bụng dưới, tiểu buốt, tiểu nhiều lần",nhiễm trùng đường tiết niệu
+"mất ngủ, lo âu, hồi hộp",rối loạn lo âu
+"sụt cân, mệt mỏi, đổ mồ hôi đêm",ung thư (cần kiểm tra)
+"đau đầu, sốt, cứng cổ",viêm màng não
+"sốt cao, đau cơ, đau khớp, phát ban",sốt xuất huyết
+"vàng da, vàng mắt, mệt mỏi, chán ăn",viêm gan
+"đau ngực trái, lan ra tay trái, khó thở",nhồi máu cơ tim
+"chảy máu cam, bầm tím dễ, mệt mỏi",rối loạn đông máu
+"sưng chân, khó thở khi nằm, mệt mỏi",suy tim
+"đau bụng sau ăn, ợ chua, đầy hơi",trào ngược dạ dày
+"sốt nhẹ, đau cơ, mệt mỏi, phát ban",COVID-19
+"ho kéo dài, sốt về chiều, sụt cân",lao phổi
+"đau nửa đầu, buồn nôn, sợ ánh sáng",đau nửa đầu (migraine)
+"tê bì tay chân, yếu cơ, mệt mỏi",thiếu vitamin B12
+"khô mắt, mỏi mắt, đau đầu",mỏi mắt do màn hình
+"đau răng, sưng lợi, hôi miệng",viêm nướu
+"ngứa da đầu, gàu nhiều, rụng tóc",viêm da đầu
+"đau vai gáy, cứng cổ, đau đầu sau",căng thẳng cơ
+"khó ngủ, thức dậy sớm, mệt mỏi ban ngày",mất ngủ
+"ăn không ngon, sụt cân, mệt mỏi",suy dinh dưỡng
+"tim đập nhanh, run tay, sụt cân",cường giáp
+"mệt mỏi, tăng cân, da khô, táo bón",suy giáp
+"đau bụng quanh rốn, sốt, chán ăn",viêm ruột thừa
+"sốt, ho, khó thở, đau ngực",viêm phổi
+"đau họng, sốt, hạch cổ sưng",viêm amidan
+"chảy nước mắt, ngứa mắt, đỏ mắt",viêm kết mạc
+"đau tai, sốt, ù tai, chảy mủ",viêm tai giữa
+"nghẹt mũi, đau nhức vùng mặt, chảy mũi",viêm xoang
+"ho khan, khó thở, thở rít",viêm thanh quản
+"đau bụng dữ dội, nôn, không đi ngoài được",tắc ruột
+"sốt, rét run, vàng da, mệt mỏi",sốt rét
+"phát ban đỏ, ngứa, sưng môi",dị ứng thuốc
+"đau lưng dưới, tiểu máu, sốt",sỏi thận
+"sưng bàn chân, đau nhức, đỏ",gout
+"đau bụng kinh, đau lưng, mệt mỏi",đau bụng kinh
+"chảy máu chân răng, sưng nướu, hôi miệng",viêm nha chu
+"đau mắt, nhìn mờ, đau đầu",tăng nhãn áp
+"sốt, đau đầu, đau cơ, mệt mỏi",cúm mùa
+"ho đờm xanh, sốt, khó thở",viêm phế quản
+"đau ngực khi hít thở sâu, sốt, ho",viêm màng phổi
+"buồn nôn, nôn, đau đầu, chóng mặt",say tàu xe
+"đau bụng trên, buồn nôn, sốt, vàng da",viêm túi mật
+"sưng tuyến nước bọt, sốt, đau khi nhai",quai bị
+"phát ban đỏ, ngứa, sốt nhẹ",sởi
+"phát ban nước, ngứa, sốt",thủy đậu
+"đau họng, khàn giọng, mất tiếng",viêm thanh quản
+"đau đầu sau khi uống rượu, buồn nôn",say rượu
+"mệt mỏi, da xanh xao, chóng mặt",thiếu máu
+"đau bụng, đi ngoài ra máu, mệt mỏi",viêm loét đại tràng
+"ngứa hậu môn, khó chịu, mất ngủ",nhiễm giun kim
+"đau bắp chân, sưng chân, nóng đỏ",huyết khối tĩnh mạch sâu
+"run tay, cứng cơ, chậm vận động",Parkinson
+"quên, lú lẫn, khó tập trung",suy giảm trí nhớ
+"đau ngực, ho ra máu, khó thở",thuyên tắc phổi
+"sưng mặt, phù chân, tiểu ít",suy thận
+"đau bụng trái, táo bón, đầy hơi",hội chứng ruột kích thích
+"ngứa toàn thân, mề đay, sưng",dị ứng thức ăn
+"đau cổ tay, tê ngón tay, yếu tay",hội chứng ống cổ tay
+"đau gót chân, cứng chân buổi sáng",viêm cân gan chân
+"chảy máu mũi, đau đầu, mệt mỏi",tăng huyết áp
+"đau lưng, cứng lưng buổi sáng, mệt mỏi",viêm cột sống dính khớp
+"da nổi mẩn đỏ, ngứa, bong tróc",viêm da dị ứng
+"đau vai, không nâng được tay, yếu vai",viêm khớp vai
+"đau gối, sưng gối, khó đi lại",thoái hóa khớp gối
+"đau hông, khó đứng dậy, đi khập khiễng",thoái hóa khớp hông
+"đau cổ, cứng cổ, đau đầu",thoái hóa đốt sống cổ
+"đau thắt lưng, tê mông, đau xuống chân",đau thần kinh tọa
+"sốt cao, co giật, mất ý thức",động kinh
+"đau đầu đột ngột, nôn, yếu nửa người",đột quỵ
+"khó nói, méo miệng, yếu tay chân",đột quỵ
+"hoa mắt, chóng mặt, mất thăng bằng",hạ huyết áp
+"tim đập chậm, mệt mỏi, chóng mặt",nhịp tim chậm
+"tim đập nhanh, hồi hộp, lo âu",nhịp tim nhanh
+"đau ngực, khó thở khi gắng sức",đau thắt ngực
+"sưng phù hai chân, khó thở, mệt mỏi",suy tim sung huyết
+"da vàng, nước tiểu sẫm, phân nhạt",tắc mật
+"đau bụng phải trên, sốt, vàng da",viêm gan cấp
+"đau bụng dữ dội, cứng bụng, sốt",viêm phúc mạc
+"nôn ra máu, đi ngoài phân đen",xuất huyết tiêu hóa
+"đau thượng vị, ợ chua, đau về đêm",loét dạ dày
+"đau bụng sau ăn, đầy hơi, chán ăn",rối loạn tiêu hóa
+"tiêu chảy kéo dài, sụt cân, mệt mỏi",bệnh Crohn
+"táo bón, đau bụng, đầy hơi",táo bón mạn tính
+"đi ngoài ra máu đỏ tươi, đau hậu môn",trĩ
+"ngứa hậu môn, đau khi đi ngoài",nứt hậu môn
+"sưng hạch cổ, sốt, mệt mỏi",sưng hạch bạch huyết
+"da nổi mụn, mẩn đỏ, ngứa",mụn trứng cá
+"tóc rụng nhiều, da đầu ngứa",rụng tóc
+"móng tay giòn, gãy, đổi màu",nấm móng
+"da khô, nứt nẻ, ngứa",eczema
+"vảy trắng trên da, ngứa, đỏ",vẩy nến
+"sưng mắt cá chân, đau khi đi",bong gân mắt cá
+"đau đầu gối, sưng, không duỗi được",chấn thương dây chằng gối
+"đau vai, không giơ tay được",viêm gân vai
+"đau khuỷu tay, yếu cầm nắm",viêm gân khuỷu tay
+"đau cổ tay, sưng, khó cử động",bong gân cổ tay
+"mờ mắt, nhìn đôi, đau mắt",tật khúc xạ
+"mắt đỏ, chảy nước mắt, cộm",viêm giác mạc
+"nhìn thấy ruồi bay, nhìn mờ",bong võng mạc
+"đau mắt, đỏ mắt, sợ ánh sáng",viêm mống mắt
+"nghe kém, ù tai, chóng mặt",điếc đột ngột
+"đau tai, ngứa tai, chảy dịch",viêm tai ngoài
+"chảy máu tai, đau đầu, chóng mặt",thủng màng nhĩ
+"nghẹt mũi một bên, chảy máu mũi",polyp mũi
+"thở khò khè, ngủ ngáy, ngưng thở",ngưng thở khi ngủ
+"đau răng, sưng má, sốt",áp xe răng
+"loét miệng, đau, khó ăn",loét aphthous
+"khô miệng, khát nước, khó nuốt",hội chứng Sjogren
+"đau lưỡi, lưỡi sưng, đổi màu",viêm lưỡi
+"sưng amidan, đau họng, sốt cao",viêm amidan cấp
+"ho mạn tính, khó thở, đờm nhiều",COPD
+"khó thở ban đêm, thở rít, ho",hen phế quản
+"đau ngực, khó thở, sốt",tràn dịch màng phổi
+"ho ra máu, đau ngực, sụt cân",ung thư phổi
+"đau lưng, tiểu đêm nhiều, mệt mỏi",phì đại tuyến tiền liệt
+"tiểu buốt, tiểu rắt, sốt",viêm bàng quang
+"đau hông, tiểu máu, sốt rét run",viêm thận bể thận
+"phù mặt, phù chân, tiểu bọt",hội chứng thận hư
+"đau tinh hoàn, sưng bìu, sốt",viêm tinh hoàn
+"kinh nguyệt không đều, mệt mỏi",rối loạn kinh nguyệt
+"đau bụng dưới, khí hư bất thường",viêm âm đạo
+"ngứa vùng kín, khí hư có mùi",nhiễm nấm âm đạo
+"đau khi quan hệ, chảy máu bất thường",lạc nội mạc tử cung
+"sưng vú, đau vú, sốt",viêm tuyến vú
+"khô âm đạo, bốc hỏa, mệt mỏi",mãn kinh
+"mệt mỏi thai kỳ, buồn nôn sáng",thai nghén
+"đau đầu thai kỳ, phù chân, protein niệu",tiền sản giật
+"co thắt tử cung, chảy máu âm đạo",dọa sảy thai
+"sốt hậu sản, đau bụng, sản dịch hôi",nhiễm trùng hậu sản
+"khó chịu, buồn bã, mất ngủ sau sinh",trầm cảm sau sinh
+"lo âu, sợ hãi, tim đập nhanh",rối loạn hoảng sợ
+"buồn chán, mất hứng thú, mệt mỏi",trầm cảm
+"ảo giác, ảo thanh, hoang tưởng",tâm thần phân liệt
+"thay đổi tâm trạng, hưng cảm, trầm cảm",rối loạn lưỡng cực
+"ám ảnh, hành vi lặp lại",OCD
+"sợ xã hội, né tránh giao tiếp",rối loạn lo âu xã hội
+"căng thẳng quá mức, mất ngủ, cáu gắt",stress mạn tính
+"ăn nhiều, tăng cân nhanh",rối loạn ăn uống
+"từ chối ăn, sụt cân nghiêm trọng",chán ăn tâm thần
+"đau đầu căng thẳng, đau thắt đầu",đau đầu căng cơ
+"đau nửa đầu kèm aura, nhìn lóe sáng",migraine có aura
+"đau đầu từng cơn, đau quanh mắt",đau đầu cụm
+"chóng mặt khi thay đổi tư thế",chóng mặt tư thế
+"yếu cơ tiến triển, khó đi lại",loạn dưỡng cơ
+"tê liệt tạm thời, yếu chi, khó nói",cơn thiếu máu não thoáng qua
+"co cứng cơ, đau cơ, khó thả lỏng",co cứng cơ
+"đau dây thần kinh mặt, tê mặt",dây thần kinh số 5
+"liệt mặt một bên, méo miệng",liệt Bell
+"run khi nghỉ, cứng cơ, chậm",Parkinson
+"quên gần, mất định hướng, lú lẫn",Alzheimer
+"yếu cơ, tê bì, khó đi lại tiến triển",bệnh thần kinh ngoại biên
+"đau rát dọc theo dây thần kinh, phát ban",zona thần kinh
+"đau thắt lưng lan xuống chân",đau rễ thần kinh
+"co giật, mất ý thức tạm thời",cơn động kinh
+"đau đầu sau chấn thương, buồn nôn",chấn động não
+"cứng gáy, đau đầu dữ dội, sốt",viêm màng não
+"sốt cao kéo dài, đau khớp, phát ban",lupus
+"khô mắt, khô miệng, mệt mỏi",hội chứng Sjogren
+"đau cơ lan tỏa, mệt mỏi, rối loạn giấc ngủ",đau cơ xơ hóa
+"sưng khớp nhỏ, cứng khớp sáng",viêm khớp dạng thấp
+"đau lưng, cứng lưng, mệt mỏi kéo dài",viêm cột sống dính khớp
+"da dày, cứng, khó cử động",xơ cứng bì
+"yếu cơ gốc chi, khó đứng dậy",viêm cơ
+"ban đỏ hình cánh bướm, đau khớp",lupus ban đỏ
+"sưng hạch nhiều nơi, sốt, sụt cân",lymphoma
+"mệt mỏi, sốt, bầm tím dễ, nhiễm trùng",bệnh bạch cầu
+"thiếu máu, sốt, đau xương",đa u tủy xương
+"sưng lách, mệt mỏi, no nhanh",cường lách
+"chảy máu kéo dài, bầm tím nhiều",hemophilia
+"da xanh xao, mệt mỏi, khó thở",thiếu máu thiếu sắt
+"vàng da nhẹ, mệt mỏi, lách to",thiếu máu tán huyết
+"đau xương, gãy xương dễ, còng lưng",loãng xương
+"đau xương đêm, sưng, hạn chế vận động",u xương
+"sưng hạch cổ, khàn tiếng, khó nuốt",ung thư tuyến giáp
+"nốt ở vú, đau vú, thay đổi da vú",ung thư vú
+"đi ngoài ra máu, thay đổi thói quen",ung thư đại tràng
+"khó nuốt, sụt cân, đau ngực",ung thư thực quản
+"đau bụng trên, vàng da, sụt cân",ung thư tụy
+"tiểu máu, đau lưng, sụt cân",ung thư thận
+"tiểu khó, tiểu đêm, đau lưng",ung thư tiền liệt tuyến
+"chảy máu âm đạo bất thường, đau vùng chậu",ung thư cổ tử cung
+"đau bụng, bụng to dần, mệt mỏi",ung thư buồng trứng
+"khối u cổ, khàn tiếng, khó thở",ung thư thanh quản
+"loét miệng không lành, đau",ung thư miệng
+"nốt ruồi thay đổi, chảy máu",ung thư da
+"sốt kéo dài, sụt cân, đổ mồ hôi đêm",lymphoma Hodgkin
+"mệt mỏi cực độ, sốt, nhiễm trùng tái phát",suy tủy xương
+"phù toàn thân, tiểu ít, khó thở",suy thận cấp
+"ngứa da, mệt mỏi, tiểu đêm",suy thận mạn
+"vàng da, bụng to, chân phù",xơ gan
+"đau bụng phải, mệt mỏi, chán ăn",viêm gan B mạn
+"mệt mỏi, đau khớp, vàng da nhẹ",viêm gan C
+"gan to, đau hạ sườn phải, sụt cân",ung thư gan
+"bụng to, đau bụng, mệt mỏi",cổ trướng
+"đau dạ dày, nôn ra máu",xuất huyết dạ dày
+"đau sau xương ức, khó nuốt",co thắt thực quản
+"ợ nóng, trào ngược, ho đêm",GERD
+"đầy bụng, ợ hơi, buồn nôn",khó tiêu chức năng
+"đau quặn bụng, tiêu chảy xen táo bón",hội chứng ruột kích thích
+"đi ngoài ra máu nhầy, đau bụng",lỵ
+"sốt, nôn, tiêu chảy cấp",ngộ độc thực phẩm
+"đau bụng quanh rốn, tiêu chảy, sốt",viêm ruột cấp
+"phân có màu đất sét, vàng da",tắc ống mật
+"đau hạ sườn phải, sốt rét run",viêm đường mật
+"đau thượng vị dữ dội, nôn, sốt",viêm tụy cấp
+"đau bụng mạn tính, sụt cân, tiêu chảy mỡ",viêm tụy mạn
+"sốt cao, rét run, đau đầu dữ dội",nhiễm khuẩn huyết
+"sốt, ho, khó thở, tức ngực",COVID-19
+"sốt, đau cơ, mệt mỏi, chảy nước mũi",cúm A
+"sốt, phát ban, đau mắt, đau đầu",sốt Dengue
+"sốt, phát ban, đau khớp, đau cơ",Chikungunya
+"sốt cao, đau bụng, tiêu chảy kéo dài",thương hàn
+"sốt, nổi hạch, vết loét",bệnh mèo cào
+"sốt, đau cơ, vàng da, tiểu sẫm",leptospirosis
+"sốt cao, đau đầu, lú lẫn",viêm não Nhật Bản
+"sợ nước, sợ gió, kích động",bệnh dại
+"ho gà, khó thở, tím tái",ho gà
+"cứng hàm, co cứng cơ toàn thân",uốn ván
+"phát ban, sốt, sưng hạch sau tai",rubella
+"sốt, đau họng, phát ban đỏ",bạch hầu
+"sưng tuyến mang tai, đau khi nhai",quai bị
+"phát ban từ mặt lan xuống, sốt",sởi
+"phát ban nước, ngứa dữ dội",thủy đậu
+"zona một bên người, đau rát",zona
+"mụn rộp ở môi, ngứa, rát",herpes môi
+"mụn sinh dục, ngứa, đau",herpes sinh dục
+"sùi mào gà, ngứa vùng kín",HPV
+"chảy mủ niệu đạo, tiểu buốt",lậu
+"loét sinh dục không đau, sưng hạch",giang mai
+"khí hư nhiều, ngứa, đau vùng kín",Trichomonas
+"tiết dịch niệu đạo, tiểu buốt nhẹ",Chlamydia
+"mụn nước nhỏ, ngứa, ở tay chân",tay chân miệng
+"sốt cao, phát ban, ho",sởi Đức
+"đỏ mắt, chảy mủ, sưng mi",đau mắt đỏ
+"ngứa da, mụn nước, ở kẽ ngón",ghẻ
+"da đầu ngứa, gàu nhiều, đốm đỏ",nấm da đầu
+"ngứa bàn chân, bong da, nứt kẽ",nấm chân
+"ngứa háng, mảng đỏ lan rộng",nấm háng
+"mảng tròn đỏ, ngứa, bong vảy",nấm thân
+"móng dày, đổi màu, giòn",nấm móng
+"phát ban đỏ toàn thân sau dùng thuốc",dị ứng thuốc
+"sưng môi, khó thở, choáng",sốc phản vệ
+"khó thở cấp, thở rít, tím môi",co thắt thanh quản
+"ngứa mũi, hắt hơi, chảy nước mũi",viêm mũi dị ứng
+"ngứa mắt, đỏ mắt, chảy nước mắt",viêm kết mạc dị ứng
+"mề đay, sưng mặt, ngứa",phù Quincke
+"khó thở, ho, khò khè sau tiếp xúc",hen dị ứng
+"viêm da, ngứa, ở vùng tiếp xúc",viêm da tiếp xúc
+"đau bụng, nôn sau ăn đồ hải sản",dị ứng hải sản
+"ngứa miệng, sưng môi sau ăn",hội chứng dị ứng miệng
+"tiêu chảy, đau bụng sau uống sữa",không dung nạp lactose
+"đau bụng, tiêu chảy sau ăn gluten",celiac
+"mệt mỏi, đau đầu sau ăn MSG",hội chứng nhà hàng Trung Quốc
+"sốt, ớn lạnh, ho, đau họng, mệt mỏi",cúm
+"ho có đờm, sổ mũi, đau đầu nhẹ",cảm lạnh
+"đau rát họng, khó nuốt, sốt",viêm họng
+"đau thượng vị, nóng rát, ợ chua",viêm dạ dày
+"hồi hộp, đau ngực, khó thở gắng sức",bệnh tim mạch
+"đi ngoài phân lỏng, đau quặn bụng",tiêu chảy
+"sốt cao kéo dài, ho có đờm, khó thở",viêm phổi
+"phát ban khắp người, ngứa dữ dội",dị ứng
+"sốt nhẹ, ho khan, đau mỏi người",cúm
+"chảy nước mũi, nghẹt mũi, hắt hơi liên tục",cảm lạnh
+"họng đỏ, đau khi nuốt, sốt nhẹ",viêm họng
+"đầy hơi, ợ chua, buồn nôn",viêm dạ dày
+"tức ngực, khó thở, tim đập nhanh",bệnh tim mạch
+"tiêu chảy cấp, mất nước, mệt lả",tiêu chảy
+"ho nặng, sốt cao, thở gấp",viêm phổi
+"nổi mề đay, ngứa, sưng phù",dị ứng
+"đau nhức toàn thân, sốt, mệt mỏi",cúm
+"ho, sổ mũi, đau đầu, ớn lạnh",cảm lạnh
+"amidan sưng, đau họng dữ dội, nuốt khó",viêm họng
+"đau dạ dày sau ăn, ợ hơi, khó tiêu",viêm dạ dày
+"đau tim, khó thở, chóng mặt",bệnh tim mạch
+"đau bụng quặn, tiêu chảy liên tục",tiêu chảy
+"viêm phổi cấp, sốt cao, ho đờm xanh",viêm phổi
+"da ngứa, phát ban đỏ, sưng",dị ứng
+"cúm mùa, sốt, đau cơ, mệt",cúm
+"cảm cúm nhẹ, sổ mũi, ho",cảm lạnh
+"viêm họng cấp, đau rát, sốt",viêm họng
+"trào ngược axit, ợ nóng, đau thượng vị",viêm dạ dày
+"bệnh mạch vành, đau ngực, khó thở",bệnh tim mạch
+"ngộ độc thức ăn, tiêu chảy, nôn mửa",tiêu chảy
+"nhiễm trùng phổi, sốt, ho, khó thở",viêm phổi
+"dị ứng thời tiết, hắt hơi, ngứa mũi",dị ứng
+"nhiễm cúm, sốt cao, đau đầu, ớn lạnh",cúm
+"viêm mũi, nghẹt mũi, chảy nước mũi",cảm lạnh
+"viêm họng hạt, đau họng kéo dài",viêm họng
+"loét dạ dày, đau thượng vị, ợ chua đêm",viêm dạ dày
+"suy tim nhẹ, mệt mỏi, phù chân",bệnh tim mạch
+"tiêu chảy do vi khuẩn, sốt, đau bụng",tiêu chảy
+"viêm phổi do virus, ho khan, khó thở",viêm phổi
+"dị ứng phấn hoa, hắt hơi, ngứa mắt",dị ứng

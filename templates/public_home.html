@@ -1,0 +1,423 @@
+{% extends "base.html" %}
+
+{% block title %}Hệ thống Y tế Thông minh - Medical Health Platform{% endblock %}
+
+{% block body_class %}public-home-page{% endblock %}
+
+{% block extra_css %}
+<style>
+    .public-home-page .site-navbar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1030;
+        background: linear-gradient(180deg, rgba(4, 18, 42, 0.78), rgba(31, 76, 154, 0.56));
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: none;
+    }
+
+    .public-home-page .site-navbar .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .public-home-page .navbar-collapse {
+        flex-grow: 0;
+    }
+
+    .public-home-page .navbar-nav {
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .public-home-page .navbar-nav .nav-link {
+        color: rgba(255, 255, 255, 0.92) !important;
+        font-weight: 600;
+        margin: 0 0.35rem;
+    }
+
+    .public-home-page .navbar-nav .nav-link:hover {
+        color: #fff !important;
+    }
+
+    .public-home-page .nav-login-btn {
+        background: #fff !important;
+        color: #1d4ed8 !important;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.7rem 1.05rem;
+        border-radius: 999px;
+        font-weight: 700;
+        white-space: nowrap;
+        min-width: fit-content;
+        --bs-btn-color: #1d4ed8;
+        --bs-btn-hover-color: #1e40af;
+        --bs-btn-bg: #ffffff;
+        --bs-btn-border-color: rgba(255, 255, 255, 0.7);
+        --bs-btn-hover-bg: #f8fbff;
+        --bs-btn-hover-border-color: #ffffff;
+        --bs-btn-active-bg: #edf4ff;
+        --bs-btn-active-border-color: #ffffff;
+    }
+
+    .public-home-page .nav-login-btn i {
+        color: #1d4ed8 !important;
+        flex: 0 0 auto;
+    }
+
+    .public-home-page .nav-login-btn:hover,
+    .public-home-page .nav-login-btn:focus {
+        color: #1e40af !important;
+    }
+
+    .public-home-page .nav-login-btn:hover i,
+    .public-home-page .nav-login-btn:focus i {
+        color: #1e40af !important;
+    }
+
+    .public-hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 92vh;
+        padding-top: 156px;
+        padding-bottom: 92px;
+        background:
+            radial-gradient(circle at 18% 22%, rgba(125, 211, 252, 0.13), transparent 24%),
+            radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.14), transparent 28%),
+            linear-gradient(135deg, #0f172a 0%, #123b70 42%, #1d4d96 74%, #2563eb 100%);
+    }
+
+    .public-hero::before,
+    .public-hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    .public-hero::before {
+        opacity: 0.22;
+        background-image:
+            linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: linear-gradient(to bottom, rgba(0,0,0,0.65), transparent 92%);
+    }
+
+    .public-hero::after {
+        background:
+            radial-gradient(circle at 50% 75%, rgba(255,255,255,0.12), transparent 28%),
+            radial-gradient(circle at 62% 18%, rgba(255,255,255,0.08), transparent 20%);
+    }
+
+    .hero-wrap {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.9rem;
+        backdrop-filter: blur(10px);
+        margin-bottom: 1rem;
+        transform: translateY(-10px);
+    }
+
+    .hero-title {
+        font-size: clamp(3rem, 6vw, 5.5rem);
+        line-height: 1.02;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        color: #fff;
+        text-shadow: 0 10px 32px rgba(10, 32, 76, 0.22);
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-subtitle {
+        max-width: 42rem;
+        margin: 0 auto;
+        color: rgba(226, 239, 255, 0.9);
+        font-size: 1.08rem;
+        line-height: 1.8;
+        margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 4rem;
+    }
+
+    .hero-btn {
+        min-width: 220px;
+        padding: 0.9rem 2rem;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .hero-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .hero-btn-primary {
+        background: linear-gradient(135deg, #ffffff 0%, #dffdf8 100%);
+        color: #0f4c81;
+        box-shadow: 0 18px 36px rgba(8, 22, 49, 0.22);
+        font-weight: 800;
+    }
+
+    .hero-btn-primary:hover {
+        color: #0f4c81;
+        box-shadow: 0 22px 42px rgba(8, 22, 49, 0.28);
+    }
+
+    .hero-btn-secondary {
+        background: transparent;
+        color: #fff;
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        box-shadow: none;
+        font-weight: 600;
+    }
+
+    .hero-btn-secondary:hover {
+        color: #fff;
+        border-color: #fff;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .features-section {
+        background: #f8fafc;
+        padding: 88px 0 96px;
+    }
+
+    .section-title {
+        color: #0f172a;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 900;
+        letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+        color: #64748b;
+        max-width: 780px;
+        margin: 0 auto;
+        line-height: 1.75;
+    }
+
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 36px;
+    }
+
+    .feature-modern-card {
+        background: #fff;
+        border: 1px solid #e8eef7;
+        border-radius: 24px;
+        padding: 26px;
+        min-height: 220px;
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+        transition: all 0.22s ease;
+        text-align: center;
+    }
+
+    .feature-modern-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1);
+        border-color: #cfe0ff;
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        margin-bottom: 18px;
+        color: #fff;
+        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .feature-title {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 10px;
+    }
+
+    .feature-desc {
+        color: #64748b;
+        font-size: 0.94rem;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+        max-width: 72rem;
+        margin: 44px auto 0;
+    }
+
+    .hero-stat {
+        padding: 1.5rem;
+        border-radius: 1.25rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 14px 34px rgba(3, 16, 36, 0.18);
+    }
+
+    .hero-stat .num {
+        font-size: 1.25rem;
+        font-weight: 900;
+        line-height: 1;
+        margin-bottom: 0.5rem;
+    }
+
+    .hero-stat .lbl {
+        font-size: 0.85rem;
+        opacity: 0.88;
+        line-height: 1.5;
+    }
+
+    @media (max-width: 991px) {
+        .feature-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hero-stats {
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 767px) {
+        .public-hero {
+            min-height: auto;
+            padding-top: 112px;
+            padding-bottom: 70px;
+        }
+
+        .hero-actions {
+            gap: 12px;
+        }
+
+        .hero-btn {
+            min-width: 100%;
+        }
+
+        .feature-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="public-hero">
+    <div class="container hero-wrap text-center">
+        <div class="hero-kicker mb-3 mx-auto">
+            <i class="fas fa-sparkles"></i>
+            Nền tảng y tế số cho chẩn đoán AI và theo dõi sức khỏe
+        </div>
+
+        <h1 class="hero-title mb-4">HỆ THỐNG Y TẾ<br>THÔNG MINH</h1>
+
+        <p class="hero-subtitle">
+            Chẩn đoán triệu chứng, phân tích X-Quang và theo dõi sức khỏe với công nghệ AI tiên tiến.
+            Thiết kế để hỗ trợ người dùng theo dõi tình trạng sức khỏe nhanh, rõ và tiện dụng hơn.
+        </p>
+
+        <div class="hero-actions">
+            <a href="/diagnose" class="btn hero-btn hero-btn-primary">
+                <i class="fas fa-stethoscope me-2"></i>Bắt đầu chẩn đoán
+            </a>
+            <a href="#features" class="btn hero-btn hero-btn-secondary">
+                <i class="fas fa-circle-info me-2"></i>Tìm hiểu thêm
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="num">AI</div>
+                <div class="lbl">Phân tích triệu chứng và X-quang</div>
+            </div>
+            <div class="hero-stat">
+                <div class="num">24/7</div>
+                <div class="lbl">Theo dõi sức khỏe liên tục</div>
+            </div>
+            <div class="hero-stat">
+                <div class="num">Nhanh</div>
+                <div class="lbl">Trải nghiệm đơn giản, dễ dùng</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section" id="features">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-title mb-3">Tính Năng Nổi Bật</h2>
+            <p class="section-subtitle mb-0">
+                Bộ công cụ được tối ưu cho trải nghiệm y tế số hiện đại: nhanh, rõ ràng và tập trung vào hành động.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-modern-card">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+                <div class="feature-title">Chẩn Đoán Triệu Chứng</div>
+                <p class="feature-desc">Nhập triệu chứng để hệ thống AI gợi ý khả năng bệnh và hướng dẫn theo dõi tiếp theo.</p>
+            </div>
+
+            <div class="feature-modern-card">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #06b6d4 0%, #0ea5e9 100%);">
+                    <i class="fas fa-x-ray"></i>
+                </div>
+                <div class="feature-title">Chẩn Đoán X-Quang</div>
+                <p class="feature-desc">Phân tích hình ảnh X-quang bằng AI để hỗ trợ phát hiện các dấu hiệu bất thường nhanh chóng.</p>
+            </div>
+
+            <div class="feature-modern-card">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                    <i class="fas fa-heart-pulse"></i>
+                </div>
+                <div class="feature-title">Theo Dõi Sức Khỏe</div>
+                <p class="feature-desc">Ghi nhận chỉ số hằng ngày, theo dõi xu hướng và nhận cảnh báo khi có dấu hiệu vượt ngưỡng.</p>
+            </div>
+
+            <div class="feature-modern-card">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="feature-title">Quản Lý Sức Khỏe</div>
+                <p class="feature-desc">Quản lý hồ sơ, lịch sử theo dõi và dữ liệu sức khỏe trong một giao diện đồng bộ, rõ ràng.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

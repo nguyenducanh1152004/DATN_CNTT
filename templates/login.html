@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Đăng nhập - Medical Health Platform{% endblock %}
+
+{% block content %}
+<div class="auth-shell d-flex align-items-center">
+    <div class="container auth-wrap">
+        <div class="row g-3 align-items-stretch">
+            <div class="col-lg-5">
+                <div class="auth-side">
+                    <div class="logo-dot"><i class="fas fa-heart-pulse"></i></div>
+                    <h3 class="fw-bold mb-2">Đăng nhập nền tảng y tế thông minh</h3>
+                    <p class="mb-4 text-white-50">Theo dõi chỉ số sức khỏe, chẩn đoán triệu chứng và quản lý lịch sử chăm sóc cá nhân trên cùng một hệ thống.</p>
+                    <div class="small text-white-50 d-grid gap-2">
+                        <div><i class="fas fa-check-circle me-2"></i>Bảo mật tài khoản đa lớp</div>
+                        <div><i class="fas fa-check-circle me-2"></i>Hỗ trợ chẩn đoán AI</div>
+                        <div><i class="fas fa-check-circle me-2"></i>Lưu trữ dữ liệu sức khỏe liên tục</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="card auth-panel border-0">
+                    <div class="card-body">
+                        <h4 class="auth-title">Đăng nhập tài khoản</h4>
+                        <p class="auth-subtitle mb-4">Chào mừng quay lại. Vui lòng nhập thông tin để tiếp tục.</p>
+
+                        <form method="POST">
+                            <div class="mb-3">
+                                <label for="username" class="form-label"><i class="fas fa-user me-1"></i>Tên đăng nhập</label>
+                                <input type="text" class="form-control form-control-lg" id="username" name="username" placeholder="Nhập tên đăng nhập" required>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="password" class="form-label"><i class="fas fa-lock me-1"></i>Mật khẩu</label>
+                                <div class="password-input-wrapper position-relative">
+                                    <input type="password" class="form-control form-control-lg password-input" id="password" name="password" placeholder="••••••••" required>
+                                    <button type="button" class="btn-password-toggle" onclick="togglePassword('password')"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn auth-submit w-100 mb-3">
+                                <i class="fas fa-right-to-bracket me-2"></i>Đăng Nhập
+                            </button>
+                        </form>
+
+                        <div class="text-center mt-3 mb-3">
+                            <small class="text-muted">hoặc</small>
+                        </div>
+
+                        <a href="/login/google" class="btn btn-outline-secondary w-100 mb-3">
+                            <i class="fab fa-google me-2"></i>Đăng nhập bằng Google
+                        </a>
+
+                        <div class="text-center small mt-3">
+                            <span class="text-muted">Chưa có tài khoản?</span>
+                            <a href="/register" class="fw-bold text-decoration-none ms-1">Đăng ký ngay</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

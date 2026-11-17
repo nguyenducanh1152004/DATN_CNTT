@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Chẩn đoán X-Quang - Medical Health Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="mb-4">
+        <a href="/" class="text-decoration-none btn btn-sm btn-light rounded-pill border shadow-sm px-3">
+            <i class="fas fa-arrow-left me-2"></i> Quay lại trang chủ
+        </a>
+    </div>
+
+    <div class="text-center mb-4">
+        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 92px; height: 92px; border-radius: 50%; background: linear-gradient(135deg, #1a3a52, #2c5aa0); box-shadow: 0 18px 40px rgba(44, 90, 160, 0.24);">
+            <i class="fas fa-lungs fa-3x text-white"></i>
+        </div>
+        <h1 class="fw-bold mb-2" style="color: #1a3a52; font-size: 2.2rem;">Chẩn Đoán Viêm Phổi Bằng AI</h1>
+        <p class="text-muted fs-6 mb-0">Tải lên hình ảnh X-quang ngực để AI phân tích và phát hiện dấu hiệu viêm phổi</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow-lg border-0" style="border-radius: 1rem; overflow: hidden;">
+                <div class="card-header text-white fw-bold" style="background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);">
+                    <i class="fas fa-file-image me-2"></i>Tải Lên Hình Ảnh X-Quang
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="/diagnose-image/submit" enctype="multipart/form-data">
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-secondary mb-2">
+                                <i class="fas fa-user me-2"></i>Thông tin bệnh nhân (tùy chọn)
+                            </label>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label small text-muted mb-1">Họ và tên</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white"><i class="fas fa-user"></i></span>
+                                        <input type="text" class="form-control" name="name" value="{{ default_name or '' }}" placeholder="Nhập họ và tên" style="border-radius: 0.75rem;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-secondary mb-2">
+                                <i class="fas fa-cloud-upload-alt me-2"></i>Hình ảnh X-Quang
+                            </label>
+                            <div id="xrayDropZone" class="text-center p-4" style="border: 2px dashed #d9e2f3; border-radius: 1rem; background: linear-gradient(180deg, #fbfdff, #f5f9ff); cursor: pointer; transition: all .25s ease;">
+                                <div class="py-4">
+                                    <div class="mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 72px; height: 72px; border-radius: 50%; background: #eef4ff; color: #2c5aa0;">
+                                        <i class="fas fa-cloud-upload-alt fa-2x"></i>
+                                    </div>
+                                    <div class="fw-semibold" style="color: #1a3a52;">Kéo thả hình ảnh vào đây</div>
+                                    <div class="text-muted small">hoặc click để chọn file</div>
+                                    <div class="mt-3"><span class="badge text-bg-secondary">PNG, JPG, JPEG, GIF, BMP</span></div>
+                                </div>
+                            </div>
+                            <input type="file" id="xrayImageInput" name="xray_image" accept="image/*" hidden>
+                            <div id="xrayFileInfo" class="mt-3 d-none">
+                                <span class="badge rounded-pill text-bg-primary px-3 py-2"><i class="fas fa-file-image me-1"></i><span id="xrayFileName"></span></span>
+                            </div>
+                            <div id="xrayPreviewWrap" class="mt-3 d-none">
+                                <img id="xrayPreview" alt="X-ray preview" class="img-fluid rounded-4 border" style="max-height: 300px; width: 100%; object-fit: contain; background: #fff;">
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info border-0 mb-4" style="border-radius: 0.9rem; background: linear-gradient(135deg, rgba(6,182,212,0.08), rgba(44,90,160,0.08)); color: #1a3a52;">
+                            <i class="fas fa-circle-info me-2"></i>
+                            <strong>Lưu ý:</strong> Chỉ dùng ảnh X-quang ngực rõ nét để kết quả chính xác hơn.
+                        </div>
+
+                        <button type="submit" class="btn btn-lg w-100 text-white fw-bold py-3" style="border: none; border-radius: 999px; background: linear-gradient(135deg, #2dd4bf 0%, #22c55e 100%); box-shadow: 0 12px 24px rgba(34, 197, 94, 0.28);">
+                            <i class="fas fa-magnifying-glass me-2"></i>Phân Tích & Chẩn Đoán
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="row g-3 mt-4">
+                <div class="col-md-3 col-6">
+                    <div class="card h-100 border-0 shadow-sm text-center" style="border-radius: 1rem;">
+                        <div class="card-body py-4">
+                            <div class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; border-radius: 50%; background: #ecfdf5; color: #0f766e;">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="fw-bold small">Deep Learning</div>
+                            <div class="text-muted small">CNN phân tích X-quang</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card h-100 border-0 shadow-sm text-center" style="border-radius: 1rem;">
+                        <div class="card-body py-4">
+                            <div class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; border-radius: 50%; background: #eef2ff; color: #4f46e5;">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="fw-bold small">Nhanh Chóng</div>
+                            <div class="text-muted small">Kết quả trong vài giây</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card h-100 border-0 shadow-sm text-center" style="border-radius: 1rem;">
+                        <div class="card-body py-4">
+                            <div class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; border-radius: 50%; background: #eff6ff; color: #2563eb;">
+                                <i class="fas fa-stethoscope"></i>
+                            </div>
+                            <div class="fw-bold small">Triệu Chứng AI</div>
+                            <div class="text-muted small">Suy luận dấu hiệu bệnh</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card h-100 border-0 shadow-sm text-center" style="border-radius: 1rem;">
+                        <div class="card-body py-4">
+                            <div class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; border-radius: 50%; background: #ecfeff; color: #0891b2;">
+                                <i class="fas fa-heart-pulse"></i>
+                            </div>
+                            <div class="fw-bold small">Theo Dõi Sức Khỏe</div>
+                            <div class="text-muted small">Ghi nhận khi có triệu chứng</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(() => {
+    const dropZone = document.getElementById('xrayDropZone');
+    const input = document.getElementById('xrayImageInput');
+    const fileInfo = document.getElementById('xrayFileInfo');
+    const fileName = document.getElementById('xrayFileName');
+    const previewWrap = document.getElementById('xrayPreviewWrap');
+    const preview = document.getElementById('xrayPreview');
+
+    const showPreview = (file) => {
+        if (!file) return;
+        fileInfo.classList.remove('d-none');
+        fileName.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            preview.src = event.target.result;
+            previewWrap.classList.remove('d-none');
+        };
+        reader.readAsDataURL(file);
+    };
+
+    dropZone.addEventListener('click', () => input.click());
+    dropZone.addEventListener('dragover', (event) => {
+        event.preventDefault();
+        dropZone.style.borderColor = '#2c5aa0';
+        dropZone.style.background = '#eef5ff';
+    });
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.style.borderColor = '#d9e2f3';
+        dropZone.style.background = 'linear-gradient(180deg, #fbfdff, #f5f9ff)';
+    });
+    dropZone.addEventListener('drop', (event) => {
+        event.preventDefault();
+        dropZone.style.borderColor = '#d9e2f3';
+        dropZone.style.background = 'linear-gradient(180deg, #fbfdff, #f5f9ff)';
+        if (event.dataTransfer.files && event.dataTransfer.files[0]) {
+            input.files = event.dataTransfer.files;
+            showPreview(event.dataTransfer.files[0]);
+        }
+    });
+    input.addEventListener('change', (event) => {
+        if (event.target.files && event.target.files[0]) showPreview(event.target.files[0]);
+    });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; color: #1f2937; }
+        .wrap { max-width: 640px; margin: 0 auto; background: #f8fafc; padding: 16px; }
+        .head { color: #fff; padding: 14px 18px; border-radius: 10px 10px 0 0; }
+        .head.danger { background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%); }
+        .head.warning { background: linear-gradient(135deg, #9a6700 0%, #f59e0b 100%); }
+        .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 0 0 10px 10px; padding: 18px; }
+        .score { display: inline-block; padding: 8px 12px; border-radius: 999px; background: #fee2e2; color: #991b1b; font-weight: 700; }
+        .flags { margin: 12px 0; padding: 12px; background: #fff7ed; border-left: 4px solid #f97316; border-radius: 6px; }
+        .note { margin-top: 14px; font-size: 13px; color: #64748b; }
+    </style>
+</head>
+<body>
+    {% set level = alert_level|default('danger') %}
+    {% set is_danger = level == 'danger' %}
+    <div class="wrap">
+        <div class="head {{ 'danger' if is_danger else 'warning' }}">
+            <h2 style="margin:0;">Cảnh báo sức khỏe {{ level_title or ('mức đỏ' if is_danger else 'mức cảnh báo') }}</h2>
+            <small>Medical Health Tracker</small>
+        </div>
+        <div class="box">
+            <p>Xin chào <strong>{{ patient_name }}</strong>,</p>
+            <p>
+                Hệ thống vừa ghi nhận một số chỉ số sức khỏe
+                {% if is_danger %}
+                ở mức <strong>cần chú ý ngay</strong>
+                {% else %}
+                đang <strong>vượt ngưỡng cho phép</strong>
+                {% endif %}
+                vào lúc {{ alert_time }}.
+            </p>
+            <p>Health Risk Score: <span class="score">{{ risk_score }}/100</span></p>
+
+            <div class="flags">
+                <strong>Dấu hiệu cảnh báo:</strong>
+                <ul>
+                    {% for f in red_flags %}
+                    <li>{{ f }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <p>Khuyến nghị: bạn nên đo lại chỉ số sau vài phút nghỉ ngơi và liên hệ cơ sở y tế nếu triệu chứng kéo dài hoặc nặng lên.</p>
+            <p class="note">Email này chỉ mang tính nhắc nhở hỗ trợ theo dõi, không thay thế chẩn đoán của bác sĩ.</p>
+        </div>
+    </div>
+</body>
+</html>
